@@ -1,0 +1,34 @@
+# Deney 3: Kilitlenme (Deadlock)
+# 4 Üretici (her biri 10 ms), 5 Tüketici (her biri 10 ms), A[5], B[5]
+# İş parçacıkları A ve B tamponlarının kilitlerini zıt sırada almalıdır
+# Çalışma süresi: 60 saniye
+
+A[5]
+B[5]
+t:60
+
+# Üreticiler - P1,P2 A'ya yazar; P3,P4 B'ye yazar
+P1>A
+P2>A
+P3>B
+P4>B
+
+# Tüketiciler - C1,C2 A'dan okur B'ye yazar (A kilidi önce, sonra B)
+# C3,C4 B'den okur A'ya yazar (B kilidi önce, sonra A) - DEADLOCK!
+# C5 sadece A'dan okur
+A>C1>B
+A>C2>B
+B>C3>A
+B>C4>A
+A>C5
+
+# Zamanlamalar (ms)
+P1:10
+P2:10
+P3:10
+P4:10
+C1:10
+C2:10
+C3:10
+C4:10
+C5:10

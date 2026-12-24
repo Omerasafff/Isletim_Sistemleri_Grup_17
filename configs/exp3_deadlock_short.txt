@@ -1,0 +1,26 @@
+# Deney 3: Kilitlenme (Kısa test - 20 sn) - Deadlock ihtimalini artır
+A[5]
+B[5]
+t:20
+
+P1>A
+P2>A
+P3>B
+P4>B
+A>C1>B
+A>C2>B
+B>C3>A
+B>C4>A
+A>C5
+
+# Üreticiler hızlı, tüketiciler yavaş - tamponlar dolacak
+P1:20
+P2:20
+P3:20
+P4:20
+# Consumer-producer thread'ler yavaş - deadlock penceresi uzun
+C1:200
+C2:200
+C3:200
+C4:200
+C5:50
