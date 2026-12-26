@@ -1,77 +1,86 @@
-# İşletim Sistemleri Projesi - Makefile
-# Derleyici ve bayraklar
+# Sakarya Üniversitesi - İşletim Sistemleri Dersi Projesi (2026-2027 Güz)
+# Makefile - Çoklu İş Parçacıklı Üretici-Tüketici ve Kilitlenme Tespit Sistemi
+
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c11 -pthread -g -O2
+# Not: -Werror bilinçli olarak kullanılmamıştır; farklı gcc sürümlerinde
+# çıkabilecek yeni uyarılar derlemeyi durdurmasın diye uyarılar sadece gösterilir.
+CFLAGS = -Wall -Wextra -std=c11 -D_POSIX_C_SOURCE=200809L -pthread -g -O2
 LDFLAGS = -pthread
 
-# Dizinler
 SRC_DIR = src
+COMMON_DIR = $(SRC_DIR)/common
 BUILD_DIR = build
 BIN_DIR = bin
+OUT_DIR = output
 
-# Kaynak ve hedef dosyalar
-SOURCES = $(wildcard $(SRC_DIR)/*.c)
+SOURCES = $(wildcard $(SRC_DIR)/*.c) $(wildcard $(COMMON_DIR)/*.c)
 OBJECTS = $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SOURCES))
 TARGET = $(BIN_DIR)/producer_consumer
 
-# Varsayılan hedef
+# Deney yapılandırma dosyaları (ödevdeki 5 deney, her biri 60 sn)
+EXPERIMENTS = configs/exp1_low_load.txt configs/exp2_high_load.txt \
+              configs/exp3_deadlock.txt configs/exp4_bottleneck.txt \
+              configs/exp5_cyclic.txt
+
 all: $(TARGET)
 
-# Bağlama
-$(TARGET): $(OBJECTS) | $(BIN_DIR)
+$(TARGET): $(OBJECTS) | $(BIN_DIR) $(OUT_DIR)
 	$(CC) $(OBJECTS) -o $@ $(LDFLAGS)
-	@echo "Derleme tamamlandı: $@"
+	@echo "Derleme başarıyla tamamlandı: $@"
 
-# Nesne dosyalarını derle
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -I$(SRC_DIR) -c $< -o $@
 
-# Dizinleri oluştur
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
 $(BIN_DIR):
 	mkdir -p $(BIN_DIR)
 
-# Temizle
+$(OUT_DIR):
+	mkdir -p $(OUT_DIR)
+
 clean:
 	rm -rf $(BUILD_DIR) $(BIN_DIR)
 
-# Yeniden derle
 rebuild: clean all
 
-# Çalıştır (varsayılan config ile)
+# Ödevdeki örnek yapılandırma (t:20, ayrıntılı log)
 run: $(TARGET)
-	@if [ -f config.txt ]; then \
-		./$(TARGET) config.txt; \
-	else \
-		echo "config.txt bulunamadı. Örnek: make run CONFIG=config_exp1.txt"; \
-	fi
+	./$(TARGET) config.txt
 
-# Belirli config ile çalıştır
+# config.txt'nin 3 saniyelik kısa sürümü (ayrıntılı kilit/üretim/tüketim logu örneği)
+run-sample: $(TARGET)
+	./$(TARGET) configs/ornek_kisa.txt --csv $(OUT_DIR)/ornek_kisa_metrics.csv
+
 run-config: $(TARGET)
 	@if [ -n "$(CONFIG)" ]; then \
 		./$(TARGET) $(CONFIG); \
 	else \
-		echo "Kullanım: make run-config CONFIG=config_dosyasi.txt"; \
+		echo "Kullanım: make run-config CONFIG=configs/exp1_low_load.txt"; \
 	fi
 
-# Tüm deneyleri çalıştır
+# 5 deneyi sırayla çalıştırır; her deneyin metrikleri output/<deney>_metrics.csv dosyasına yazılır
 run-all: $(TARGET)
-	@for config in configs/exp*.txt; do \
-		if [ -f "$$config" ]; then \
-			echo "\n===== $$config çalıştırılıyor ====="; \
-			./$(TARGET) "$$config"; \
-		fi; \
+	@for cfg in $(EXPERIMENTS); do \
+		name=$$(basename "$$cfg" .txt); \
+		echo ""; \
+		echo "==================================================================="; \
+		echo "  $$cfg çalıştırılıyor (60 sn)"; \
+		echo "==================================================================="; \
+		./$(TARGET) "$$cfg" --quiet --csv "$(OUT_DIR)/$${name}_metrics.csv"; \
 	done
 
-# Statik analiz
-analyze:
-	cppcheck --enable=all --std=c11 $(SRC_DIR)/
+# Teslim edilecek terminal çıktısını üretir (yaklaşık 5 dakika sürer):
+# önce kısa örnek (ayrıntılı log), ardından 5 deneyin tamamı output/terminal_output.txt dosyasına yazılır
+teslim-cikti: $(TARGET)
+	@{ \
+		echo "==================================================================="; \
+		echo "  ÖRNEK ÇALIŞTIRMA: configs/ornek_kisa.txt (config.txt ile aynı, t:3)"; \
+		echo "==================================================================="; \
+		./$(TARGET) configs/ornek_kisa.txt --csv $(OUT_DIR)/ornek_kisa_metrics.csv; \
+		$(MAKE) --no-print-directory run-all; \
+	} 2>&1 | tee $(OUT_DIR)/terminal_output.txt
 
-# Format
-format:
-	clang-format -i $(SRC_DIR)/*.c $(SRC_DIR)/*.h
-
-# Phony targets
-.PHONY: all clean rebuild run run-config run-all analyze format
+.PHONY: all clean rebuild run run-sample run-config run-all teslim-cikti

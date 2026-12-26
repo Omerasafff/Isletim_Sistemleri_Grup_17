@@ -1,25 +1,16 @@
-# Deney 5: Döngüsel Bağımlılık (Cyclic Dependency)
-# 2 Üretici (her biri 100 ms), 10 Tüketici (her biri 10 ms), A[5], B[5]
-# Tüm üreticiler A üretir
-# 2 tüketici A'yı tüketir ve B üretir
-# 6 tüketici B'yi tüketir ve A üretir
-# 2 tüketici A'yı tüketir
-# Çalışma süresi: 60 saniye
-
+// Deney 5: Döngüsel Bağımlılık (Cyclic Dependency)
+// 2 Üretici (her biri 100 ms, tümü A üretir), 10 Tüketici (her biri 10 ms), A[5], B[5], t:60
+// 2 tüketici A->B, 6 tüketici B->A, 2 tüketici sadece A tüketir
 A[5]
 B[5]
 t:60
 
-# Üreticiler - hepsi A üretir
 P1>A
 P2>A
 
-# Tüketiciler
-# C1, C2: A tüketir, B üretir
 A>C1>B
 A>C2>B
 
-# C3-C8: B tüketir, A üretir (6 adet)
 B>C3>A
 B>C4>A
 B>C5>A
@@ -27,11 +18,9 @@ B>C6>A
 B>C7>A
 B>C8>A
 
-# C9, C10: Sadece A tüketir
 A>C9
 A>C10
 
-# Zamanlamalar (ms)
 P1:100
 P2:100
 C1:10

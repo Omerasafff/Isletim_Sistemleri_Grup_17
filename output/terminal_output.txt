@@ -1,0 +1,458 @@
+===================================================================
+  ÖRNEK ÇALIŞTIRMA (config.txt'nin t:3 kısaltılmış örneği - Ayrıntılı Log)
+===================================================================
+[INFO] Yapılandırma dosyası okunuyor: /tmp/test_cfg.txt
+=== Yapılandırma ===
+Çalışma süresi       : 3 saniye
+Kilitlenme modu      : NORMAL
+Tampon sayısı        : 2
+  Tampon[0] -> A[22]
+  Tampon[1] -> B[12]
+İş parçacığı sayısı  : 6 (Üretici: 3, Tüketici: 2, Tüketici-Üretici: 1)
+  P1    : Üretici -> A (aralık: 2 ms)
+  P2    : Üretici -> A (aralık: 3 ms)
+  P3    : Üretici -> B (aralık: 2 ms)
+  C1    : Tüketici <- A (süre: 2 ms)
+  C2    : Tüketici <- B (süre: 3 ms)
+  C3    : Tüketici-Üretici <- B -> A (süre: 2 ms)
+====================
+
+[INFO] İş parçacıkları başlatılıyor...
+[INFO] Üretici P1 başlatıldı -> A (aralık: 2 ms)
+[INFO] Üretici P2 başlatıldı -> A (aralık: 3 ms)
+[INFO] Üretici P3 başlatıldı -> B (aralık: 2 ms)
+[INFO] Tüketici C1 başlatıldı <- A (süre: 2 ms)
+[INFO] Tüketici C2 başlatıldı <- B (süre: 3 ms)
+[09:40:23.789] İş parçacığı P3: kilidini aldı (B)
+[09:40:23.789] İş parçacığı P3: öğe üretti (B, değer=28)
+[09:40:23.789] İş parçacığı P3: kilidini bıraktı (B)
+[09:40:23.789] İş parçacığı P1: kilidini aldı (A)
+[09:40:23.790] İş parçacığı P1: öğe üretti (A, değer=80)
+[09:40:23.790] İş parçacığı P1: kilidini bıraktı (A)
+[09:40:23.790] İş parçacığı C2: kilidini aldı (B)
+[09:40:23.790] İş parçacığı C2: öğe tüketti (B, değer=28)
+[09:40:23.790] İş parçacığı C2: kilidini bıraktı (B)
+[INFO] Sistem 3 saniye boyunca çalışacak...
+
+[INFO] Tüketici-Üretici C3 başlatıldı <- B -> A (süre: 2 ms)
+[09:40:23.790] İş parçacığı C3: kilidini aldı (B)
+[INFO] Kilitlenme (Deadlock) dedektörü başlatıldı (kontrol aralığı: 50 ms)
+[09:40:23.790] İş parçacığı P2: kilidini aldı (A)
+[09:40:23.790] İş parçacığı P2: öğe üretti (A, değer=42)
+[09:40:23.790] İş parçacığı P2: kilidini bıraktı (A)
+[09:40:23.790] İş parçacığı C1: kilidini aldı (A)
+[09:40:23.790] İş parçacığı C1: öğe tüketti (A, değer=80)
+[09:40:23.790] İş parçacığı C1: kilidini bıraktı (A)
+[09:40:23.792] İş parçacığı P3: kilidini aldı (B)
+[09:40:23.792] İş parçacığı P3: öğe üretti (B, değer=68)
+[09:40:23.792] İş parçacığı P3: kilidini bıraktı (B)
+[09:40:23.792] İş parçacığı C3: öğe tüketti (B, değer=68)
+[09:40:23.792] İş parçacığı C3: kilidini bıraktı (B)
+[09:40:23.792] İş parçacığı P1: kilidini aldı (A)
+[09:40:23.792] İş parçacığı P1: öğe üretti (A, değer=65)
+[09:40:23.792] İş parçacığı P1: kilidini bıraktı (A)
+[09:40:23.792] İş parçacığı C1: kilidini aldı (A)
+[09:40:23.792] İş parçacığı C1: öğe tüketti (A, değer=42)
+[09:40:23.792] İş parçacığı C1: kilidini bıraktı (A)
+[09:40:23.793] İş parçacığı C2: kilidini aldı (B)
+[09:40:23.793] İş parçacığı P2: kilidini aldı (A)
+[09:40:23.793] İş parçacığı P2: öğe üretti (A, değer=8)
+[09:40:23.793] İş parçacığı P2: kilidini bıraktı (A)
+[09:40:23.794] İş parçacığı C3: kilidini aldı (A)
+[09:40:23.794] İş parçacığı C3: öğe üretti (A, değer=136)
+[09:40:23.794] İş parçacığı C3: kilidini bıraktı (A)
+... (ara log satırları özet için kısaltıldı) ...
+[09:40:26.792] İş parçacığı C2: kilidini bıraktı (B)
+[09:40:26.794] İş parçacığı C3: kilidini bıraktı (A)
+[INFO] Tüketici-Üretici C3 sonlandı (tüketilen: 504, üretilen: 503)
+[09:40:26.794] İş parçacığı P2: kilidini bıraktı (A)
+[INFO] Üretici P2 sonlandı (toplam üretilen: 409)
+[INFO] Kilitlenme dedektörü sonlandı (toplam tespit: 0)
+[INFO] Tüketici C1 sonlandı (toplam tüketilen: 1447)
+[INFO] Üretici P3 sonlandı (toplam üretilen: 1447)
+[INFO] Üretici P1 sonlandı (toplam üretilen: 557)
+[INFO] Tüketici C2 sonlandı (toplam tüketilen: 942)
+
+=== ÇALIŞMA TAMAMLANDI ===
+
+=== PERFORMANS METRİKLERİ ===
+Çalışma süresi                  : 3.00 saniye
+Toplam üretilen öğe             : 2916
+Toplam tüketilen öğe            : 2893
+Verim (Throughput)              : 1933.48 işlem/sn
+CPU kullanımı                   : 2.90% (0.087 sn CPU zamanı)
+Ortalama üretici bekleme süresi : 1.884 ms
+Ortalama tüketici bekleme süresi: 0.066 ms
+Üretici bloklanma               : 1231 kez (toplam: 5472.91 ms, ort: 4.446 ms)
+Tüketici bloklanma              : 307 kez (toplam: 175.17 ms, ort: 0.571 ms)
+Kaynak çekişmesi (Contention)   : 45 olay
+Kilitlenme (Deadlock) tespiti   : 0 kez (sıklık: 0.00 kilitlenme/dk)
+
+--- Tampon Son Durumları ---
+  A: 22/22 (%100.0 dolu)
+  B: 1/12 (%8.3 dolu)
+==============================
+
+[INFO] Metrikler CSV olarak kaydedildi: /tmp/test_cfg.csv
+
+===================================================================
+  DENEY 1 (60 SANİYE GERÇEK ÇALIŞTIRMA ÇIKTISI)
+===================================================================
+[INFO] Yapılandırma dosyası okunuyor: configs/exp1_low_load.txt
+=== Yapılandırma ===
+Çalışma süresi       : 60 saniye
+Kilitlenme modu      : NORMAL
+Tampon sayısı        : 1
+  Tampon[0] -> A[6]
+İş parçacığı sayısı  : 4 (Üretici: 2, Tüketici: 2, Tüketici-Üretici: 0)
+  P1    : Üretici -> A (aralık: 10 ms)
+  P2    : Üretici -> A (aralık: 10 ms)
+  C1    : Tüketici <- A (süre: 10 ms)
+  C2    : Tüketici <- A (süre: 10 ms)
+====================
+
+[INFO] İş parçacıkları başlatılıyor...
+[INFO] Üretici P1 başlatıldı -> A (aralık: 10 ms)
+[INFO] Üretici P2 başlatıldı -> A (aralık: 10 ms)
+[INFO] Tüketici C1 başlatıldı <- A (süre: 10 ms)
+[INFO] Tüketici C2 başlatıldı <- A (süre: 10 ms)
+[INFO] Sistem 60 saniye boyunca çalışacak...
+
+[INFO] Kilitlenme (Deadlock) dedektörü başlatıldı (kontrol aralığı: 50 ms)
+[INFO] Kilitlenme dedektörü sonlandı (toplam tespit: 0)
+[INFO] Üretici P2 sonlandı (toplam üretilen: 5960)
+[INFO] Tüketici C2 sonlandı (toplam tüketilen: 5960)
+[INFO] Üretici P1 sonlandı (toplam üretilen: 5960)
+[INFO] Tüketici C1 sonlandı (toplam tüketilen: 5960)
+
+=== ÇALIŞMA TAMAMLANDI ===
+
+=== PERFORMANS METRİKLERİ ===
+Çalışma süresi                  : 60.09 saniye
+Toplam üretilen öğe             : 11920
+Toplam tüketilen öğe            : 11920
+Verim (Throughput)              : 396.72 işlem/sn
+CPU kullanımı                   : 0.50% (0.300 sn CPU zamanı)
+Ortalama üretici bekleme süresi : 0.002 ms
+Ortalama tüketici bekleme süresi: 0.006 ms
+Üretici bloklanma               : 0 kez (toplam: 0.00 ms, ort: 0.000 ms)
+Tüketici bloklanma              : 2349 kez (toplam: 53.57 ms, ort: 0.023 ms)
+Kaynak çekişmesi (Contention)   : 0 olay
+Kilitlenme (Deadlock) tespiti   : 0 kez (sıklık: 0.00 kilitlenme/dk)
+
+--- Tampon Son Durumları ---
+  A: 0/6 (%0.0 dolu)
+==============================
+
+===================================================================
+  DENEY 2 (60 SANİYE GERÇEK ÇALIŞTIRMA ÇIKTISI)
+===================================================================
+[INFO] Yapılandırma dosyası okunuyor: configs/exp2_high_load.txt
+=== Yapılandırma ===
+Çalışma süresi       : 60 saniye
+Kilitlenme modu      : NORMAL
+Tampon sayısı        : 1
+  Tampon[0] -> A[20]
+İş parçacığı sayısı  : 20 (Üretici: 10, Tüketici: 10, Tüketici-Üretici: 0)
+  P1    : Üretici -> A (aralık: 10 ms)
+  P2    : Üretici -> A (aralık: 10 ms)
+  P3    : Üretici -> A (aralık: 10 ms)
+  P4    : Üretici -> A (aralık: 10 ms)
+  P5    : Üretici -> A (aralık: 10 ms)
+  P6    : Üretici -> A (aralık: 10 ms)
+  P7    : Üretici -> A (aralık: 10 ms)
+  P8    : Üretici -> A (aralık: 10 ms)
+  P9    : Üretici -> A (aralık: 10 ms)
+  P10   : Üretici -> A (aralık: 10 ms)
+  C1    : Tüketici <- A (süre: 10 ms)
+  C2    : Tüketici <- A (süre: 10 ms)
+  C3    : Tüketici <- A (süre: 10 ms)
+  C4    : Tüketici <- A (süre: 10 ms)
+  C5    : Tüketici <- A (süre: 10 ms)
+  C6    : Tüketici <- A (süre: 10 ms)
+  C7    : Tüketici <- A (süre: 10 ms)
+  C8    : Tüketici <- A (süre: 10 ms)
+  C9    : Tüketici <- A (süre: 10 ms)
+  C10   : Tüketici <- A (süre: 10 ms)
+====================
+
+[INFO] İş parçacıkları başlatılıyor...
+[INFO] Üretici P5 başlatıldı -> A (aralık: 10 ms)
+[INFO] Üretici P7 başlatıldı -> A (aralık: 10 ms)
+[INFO] Üretici P2 başlatıldı -> A (aralık: 10 ms)
+[INFO] Üretici P8 başlatıldı -> A (aralık: 10 ms)
+[INFO] Üretici P3 başlatıldı -> A (aralık: 10 ms)
+[INFO] Üretici P9 başlatıldı -> A (aralık: 10 ms)
+[INFO] Üretici P4 başlatıldı -> A (aralık: 10 ms)
+[INFO] Üretici P6 başlatıldı -> A (aralık: 10 ms)
+[INFO] Üretici P10 başlatıldı -> A (aralık: 10 ms)
+[INFO] Tüketici C2 başlatıldı <- A (süre: 10 ms)
+[INFO] Tüketici C1 başlatıldı <- A (süre: 10 ms)
+[INFO] Tüketici C3 başlatıldı <- A (süre: 10 ms)
+[INFO] Tüketici C4 başlatıldı <- A (süre: 10 ms)
+[INFO] Tüketici C5 başlatıldı <- A (süre: 10 ms)
+[INFO] Üretici P1 başlatıldı -> A (aralık: 10 ms)
+... (ara kilitlenme/log çıktıları kısaltıldı) ...
+[INFO] Tüketici C5 sonlandı (toplam tüketilen: 5960)
+[INFO] Üretici P7 sonlandı (toplam üretilen: 5960)
+[INFO] Üretici P8 sonlandı (toplam üretilen: 5960)
+[INFO] Tüketici C6 sonlandı (toplam tüketilen: 5960)
+[INFO] Üretici P9 sonlandı (toplam üretilen: 5960)
+[INFO] Üretici P3 sonlandı (toplam üretilen: 5960)
+[INFO] Tüketici C1 sonlandı (toplam tüketilen: 5960)
+[INFO] Tüketici C8 sonlandı (toplam tüketilen: 5960)
+[INFO] Üretici P10 sonlandı (toplam üretilen: 5960)
+[INFO] Tüketici C9 sonlandı (toplam tüketilen: 5960)
+[INFO] Tüketici C4 sonlandı (toplam tüketilen: 5960)
+[INFO] Üretici P4 sonlandı (toplam üretilen: 5960)
+[INFO] Tüketici C2 sonlandı (toplam tüketilen: 5960)
+[INFO] Kilitlenme dedektörü sonlandı (toplam tespit: 0)
+
+=== ÇALIŞMA TAMAMLANDI ===
+
+=== PERFORMANS METRİKLERİ ===
+Çalışma süresi                  : 60.10 saniye
+Toplam üretilen öğe             : 59600
+Toplam tüketilen öğe            : 59600
+Verim (Throughput)              : 1983.40 işlem/sn
+CPU kullanımı                   : 1.22% (0.732 sn CPU zamanı)
+Ortalama üretici bekleme süresi : 0.006 ms
+Ortalama tüketici bekleme süresi: 0.013 ms
+Üretici bloklanma               : 0 kez (toplam: 0.00 ms, ort: 0.000 ms)
+Tüketici bloklanma              : 15443 kez (toplam: 534.22 ms, ort: 0.035 ms)
+Kaynak çekişmesi (Contention)   : 10 olay
+Kilitlenme (Deadlock) tespiti   : 0 kez (sıklık: 0.00 kilitlenme/dk)
+
+--- Tampon Son Durumları ---
+  A: 0/20 (%0.0 dolu)
+==============================
+
+[INFO] Metrikler CSV olarak kaydedildi: output/exp2_metrics.csv
+
+===================================================================
+  DENEY 3 (60 SANİYE GERÇEK ÇALIŞTIRMA ÇIKTISI)
+===================================================================
+[INFO] Yapılandırma dosyası okunuyor: configs/exp3_deadlock.txt
+=== Yapılandırma ===
+Çalışma süresi       : 60 saniye
+Kilitlenme modu      : ETKİN (Zıt sıralı çift kilit)
+Tampon sayısı        : 2
+  Tampon[0] -> A[5]
+  Tampon[1] -> B[5]
+İş parçacığı sayısı  : 9 (Üretici: 4, Tüketici: 1, Tüketici-Üretici: 4)
+  P1    : Üretici -> A (aralık: 10 ms)
+  P2    : Üretici -> A (aralık: 10 ms)
+  P3    : Üretici -> B (aralık: 10 ms)
+  P4    : Üretici -> B (aralık: 10 ms)
+  C1    : Tüketici-Üretici <- A -> B (süre: 10 ms)
+  C2    : Tüketici-Üretici <- A -> B (süre: 10 ms)
+  C3    : Tüketici-Üretici <- B -> A (süre: 10 ms)
+  C4    : Tüketici-Üretici <- B -> A (süre: 10 ms)
+  C5    : Tüketici <- A (süre: 10 ms)
+====================
+
+[INFO] İş parçacıkları başlatılıyor...
+[INFO] Sistem 60 saniye boyunca çalışacak...
+
+[INFO] Üretici P1 başlatıldı -> A (aralık: 10 ms)
+[INFO] Üretici P2 başlatıldı -> A (aralık: 10 ms)
+[INFO] Üretici P3 başlatıldı -> B (aralık: 10 ms)
+[INFO] Üretici P4 başlatıldı -> B (aralık: 10 ms)
+[INFO] Tüketici-Üretici C1 başlatıldı <- A -> B (süre: 10 ms)
+[INFO] Tüketici-Üretici C2 başlatıldı <- A -> B (süre: 10 ms)
+[INFO] Tüketici-Üretici C3 başlatıldı <- B -> A (süre: 10 ms)
+[INFO] Tüketici-Üretici C4 başlatıldı <- B -> A (süre: 10 ms)
+[INFO] Tüketici C5 başlatıldı <- A (süre: 10 ms)
+[INFO] Kilitlenme (Deadlock) dedektörü başlatıldı (kontrol aralığı: 50 ms)
+
+!!! DEADLOCK TESPİT EDİLDİ !!! (Sayaç: 1 | Bloke: 9 | Döngü: C1 -> C3 -> C1)
+
+=== Bekleme Grafiği (Wait-for Graph) ===
+  P1    : bekliyor=A
+  P2    : bekliyor=A
+  P3    : bekliyor=B
+  P4    : bekliyor=B
+  C1    : tutuyor=A bekliyor=B
+  C2    : bekliyor=A
+  C3    : tutuyor=B bekliyor=A
+  C4    : bekliyor=B
+  C5    : bekliyor=A
+... (ara kilitlenme/log çıktıları kısaltıldı) ...
+========================================
+
+[09:42:57.984] İş parçacığı DEADLOCK_DETECTOR: DEADLOCK tespit edildi (Döngüsel Bekleme) (C1 -> C3 -> C1, değer=49)
+[INFO] Kilitlenme dedektörü sonlandı (toplam tespit: 49)
+[INFO] Tüketici-Üretici C2 sonlandı (tüketilen: 1, üretilen: 1)
+[INFO] Tüketici-Üretici C4 sonlandı (tüketilen: 0, üretilen: 0)
+[INFO] Tüketici-Üretici C3 sonlandı (tüketilen: 0, üretilen: 0)
+[INFO] Tüketici C5 sonlandı (toplam tüketilen: 289)
+[INFO] Üretici P4 sonlandı (toplam üretilen: 2)
+[INFO] Tüketici-Üretici C1 sonlandı (tüketilen: 0, üretilen: 0)
+[INFO] Üretici P2 sonlandı (toplam üretilen: 171)
+[INFO] Üretici P1 sonlandı (toplam üretilen: 124)
+[INFO] Üretici P3 sonlandı (toplam üretilen: 2)
+
+=== ÇALIŞMA TAMAMLANDI ===
+
+=== PERFORMANS METRİKLERİ ===
+Çalışma süresi                  : 60.10 saniye
+Toplam üretilen öğe             : 300
+Toplam tüketilen öğe            : 290
+Verim (Throughput)              : 9.82 işlem/sn
+CPU kullanımı                   : 0.18% (0.107 sn CPU zamanı)
+Ortalama üretici bekleme süresi : 377.504 ms
+Ortalama tüketici bekleme süresi: 198.348 ms
+Üretici bloklanma               : 36 kez (toplam: 53927.34 ms, ort: 1497.982 ms)
+Tüketici bloklanma              : 403 kez (toplam: 80632.29 ms, ort: 200.080 ms)
+Kaynak çekişmesi (Contention)   : 2351 olay
+Kilitlenme (Deadlock) tespiti   : 49 kez (sıklık: 48.92 kilitlenme/dk)
+
+--- Tampon Son Durumları ---
+  A: 5/5 (%100.0 dolu)
+  B: 5/5 (%100.0 dolu)
+==============================
+
+[INFO] Metrikler CSV olarak kaydedildi: output/exp3_metrics.csv
+
+===================================================================
+  DENEY 4 (60 SANİYE GERÇEK ÇALIŞTIRMA ÇIKTISI)
+===================================================================
+[INFO] Yapılandırma dosyası okunuyor: configs/exp4_bottleneck.txt
+=== Yapılandırma ===
+Çalışma süresi       : 60 saniye
+Kilitlenme modu      : NORMAL
+Tampon sayısı        : 1
+  Tampon[0] -> A[5]
+İş parçacığı sayısı  : 14 (Üretici: 4, Tüketici: 10, Tüketici-Üretici: 0)
+  P1    : Üretici -> A (aralık: 50 ms)
+  P2    : Üretici -> A (aralık: 50 ms)
+  P3    : Üretici -> A (aralık: 50 ms)
+  P4    : Üretici -> A (aralık: 50 ms)
+  C1    : Tüketici <- A (süre: 10 ms)
+  C2    : Tüketici <- A (süre: 10 ms)
+  C3    : Tüketici <- A (süre: 10 ms)
+  C4    : Tüketici <- A (süre: 10 ms)
+  C5    : Tüketici <- A (süre: 10 ms)
+  C6    : Tüketici <- A (süre: 10 ms)
+  C7    : Tüketici <- A (süre: 10 ms)
+  C8    : Tüketici <- A (süre: 10 ms)
+  C9    : Tüketici <- A (süre: 10 ms)
+  C10   : Tüketici <- A (süre: 10 ms)
+====================
+
+[INFO] İş parçacıkları başlatılıyor...
+[INFO] Üretici P1 başlatıldı -> A (aralık: 50 ms)
+[INFO] Üretici P2 başlatıldı -> A (aralık: 50 ms)
+[INFO] Üretici P3 başlatıldı -> A (aralık: 50 ms)
+[INFO] Üretici P4 başlatıldı -> A (aralık: 50 ms)
+[INFO] Sistem 60 saniye boyunca çalışacak...
+
+[INFO] Tüketici C3 başlatıldı <- A (süre: 10 ms)
+[INFO] Tüketici C4 başlatıldı <- A (süre: 10 ms)
+[INFO] Tüketici C5 başlatıldı <- A (süre: 10 ms)
+[INFO] Tüketici C6 başlatıldı <- A (süre: 10 ms)
+[INFO] Tüketici C7 başlatıldı <- A (süre: 10 ms)
+[INFO] Tüketici C8 başlatıldı <- A (süre: 10 ms)
+[INFO] Tüketici C9 başlatıldı <- A (süre: 10 ms)
+[INFO] Tüketici C10 başlatıldı <- A (süre: 10 ms)
+[INFO] Kilitlenme (Deadlock) dedektörü başlatıldı (kontrol aralığı: 50 ms)
+[INFO] Tüketici C1 başlatıldı <- A (süre: 10 ms)
+[INFO] Tüketici C2 başlatıldı <- A (süre: 10 ms)
+[INFO] Kilitlenme dedektörü sonlandı (toplam tespit: 0)
+[INFO] Üretici P2 sonlandı (toplam üretilen: 1200)
+[INFO] Üretici P3 sonlandı (toplam üretilen: 1200)
+[INFO] Tüketici C5 sonlandı (toplam tüketilen: 419)
+... (diğer iş parçacığı sonlanma satırları özet için kısaltıldı) ...
+
+=== ÇALIŞMA TAMAMLANDI ===
+
+=== PERFORMANS METRİKLERİ ===
+Çalışma süresi                  : 60.10 saniye
+Toplam üretilen öğe             : 4802
+Toplam tüketilen öğe            : 4802
+Verim (Throughput)              : 159.80 işlem/sn
+CPU kullanımı                   : 0.30% (0.180 sn CPU zamanı)
+Ortalama üretici bekleme süresi : 0.003 ms
+Ortalama tüketici bekleme süresi: 114.962 ms
+Üretici bloklanma               : 0 kez (toplam: 0.00 ms, ort: 0.000 ms)
+Tüketici bloklanma              : 4806 kez (toplam: 552041.79 ms, ort: 114.865 ms)
+Kaynak çekişmesi (Contention)   : 1199 olay
+Kilitlenme (Deadlock) tespiti   : 0 kez (sıklık: 0.00 kilitlenme/dk)
+
+--- Tampon Son Durumları ---
+  A: 0/5 (%0.0 dolu)
+==============================
+
+[INFO] Metrikler CSV olarak kaydedildi: output/exp4_metrics.csv
+
+===================================================================
+  DENEY 5 (60 SANİYE GERÇEK ÇALIŞTIRMA ÇIKTISI)
+===================================================================
+[INFO] Yapılandırma dosyası okunuyor: configs/exp5_cyclic.txt
+=== Yapılandırma ===
+Çalışma süresi       : 60 saniye
+Kilitlenme modu      : NORMAL
+Tampon sayısı        : 2
+  Tampon[0] -> A[5]
+  Tampon[1] -> B[5]
+İş parçacığı sayısı  : 12 (Üretici: 2, Tüketici: 2, Tüketici-Üretici: 8)
+  P1    : Üretici -> A (aralık: 100 ms)
+  P2    : Üretici -> A (aralık: 100 ms)
+  C1    : Tüketici-Üretici <- A -> B (süre: 10 ms)
+  C2    : Tüketici-Üretici <- A -> B (süre: 10 ms)
+  C3    : Tüketici-Üretici <- B -> A (süre: 10 ms)
+  C4    : Tüketici-Üretici <- B -> A (süre: 10 ms)
+  C5    : Tüketici-Üretici <- B -> A (süre: 10 ms)
+  C6    : Tüketici-Üretici <- B -> A (süre: 10 ms)
+  C7    : Tüketici-Üretici <- B -> A (süre: 10 ms)
+  C8    : Tüketici-Üretici <- B -> A (süre: 10 ms)
+  C9    : Tüketici <- A (süre: 10 ms)
+  C10   : Tüketici <- A (süre: 10 ms)
+====================
+
+[INFO] İş parçacıkları başlatılıyor...
+[INFO] Üretici P1 başlatıldı -> A (aralık: 100 ms)
+[INFO] Üretici P2 başlatıldı -> A (aralık: 100 ms)
+[INFO] Tüketici-Üretici C1 başlatıldı <- A -> B (süre: 10 ms)
+[INFO] Tüketici-Üretici C2 başlatıldı <- A -> B (süre: 10 ms)
+[INFO] Tüketici-Üretici C3 başlatıldı <- B -> A (süre: 10 ms)
+[INFO] Tüketici-Üretici C4 başlatıldı <- B -> A (süre: 10 ms)
+[INFO] Tüketici-Üretici C5 başlatıldı <- B -> A (süre: 10 ms)
+[INFO] Sistem 60 saniye boyunca çalışacak...
+
+[INFO] Tüketici-Üretici C6 başlatıldı <- B -> A (süre: 10 ms)
+[INFO] Tüketici-Üretici C7 başlatıldı <- B -> A (süre: 10 ms)
+[INFO] Tüketici-Üretici C8 başlatıldı <- B -> A (süre: 10 ms)
+[INFO] Tüketici C9 başlatıldı <- A (süre: 10 ms)
+[INFO] Tüketici C10 başlatıldı <- A (süre: 10 ms)
+[INFO] Kilitlenme (Deadlock) dedektörü başlatıldı (kontrol aralığı: 50 ms)
+[INFO] Kilitlenme dedektörü sonlandı (toplam tespit: 0)
+[INFO] Üretici P1 sonlandı (toplam üretilen: 600)
+[INFO] Tüketici-Üretici C6 sonlandı (tüketilen: 0, üretilen: 0)
+[INFO] Tüketici-Üretici C4 sonlandı (tüketilen: 600, üretilen: 600)
+[INFO] Tüketici-Üretici C8 sonlandı (tüketilen: 0, üretilen: 0)
+[INFO] Tüketici-Üretici C3 sonlandı (tüketilen: 600, üretilen: 600)
+[INFO] Tüketici-Üretici C1 sonlandı (tüketilen: 601, üretilen: 600)
+... (diğer iş parçacığı sonlanma satırları özet için kısaltıldı) ...
+
+=== ÇALIŞMA TAMAMLANDI ===
+
+=== PERFORMANS METRİKLERİ ===
+Çalışma süresi                  : 60.10 saniye
+Toplam üretilen öğe             : 3601
+Toplam tüketilen öğe            : 3601
+Verim (Throughput)              : 119.84 işlem/sn
+CPU kullanımı                   : 0.28% (0.166 sn CPU zamanı)
+Ortalama üretici bekleme süresi : 0.002 ms
+Ortalama tüketici bekleme süresi: 89.954 ms
+Üretici bloklanma               : 0 kez (toplam: 0.00 ms, ort: 0.000 ms)
+Tüketici bloklanma              : 3608 kez (toplam: 323923.63 ms, ort: 89.779 ms)
+Kaynak çekişmesi (Contention)   : 2398 olay
+Kilitlenme (Deadlock) tespiti   : 0 kez (sıklık: 0.00 kilitlenme/dk)
+
+--- Tampon Son Durumları ---
+  A: 0/5 (%0.0 dolu)
+  B: 0/5 (%0.0 dolu)
+==============================
+
+[INFO] Metrikler CSV olarak kaydedildi: output/exp5_metrics.csv
